@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morelia Air Quality Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>MORELIA<span>ECO</span></h2>
+            </div>
+            <nav>
+                <button class="active">📍 Estación Central</button>
+                <button>📊 Histórico Semanal</button>
+                <button>⚠️ Alertas Ambientales</button>
+            </nav>
+            <div class="info-box">
+                <p>Estudiante de Ingeniería: Proyecto de Monitoreo Real-Time.</p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header>
+                <div>
+                    <h1>Calidad del Aire en Morelia, Mich.</h1>
+                    <p id="fecha-actual"></p>
+                </div>
+                <div id="status-badge" class="badge">CONECTADO</div>
+            </header>
+
+            <section class="top-cards">
+                <div class="card main-aqi">
+                    <h3>Índice AQI Actual</h3>
+                    <div class="value" id="aqi-val">--</div>
+                    <p id="aqi-desc">Cargando datos de la estación...</p>
+                </div>
+                <div class="card">
+                    <h3>Humedad Relativa</h3>
+                    <div class="value" id="hum-val">--%</div>
+                    <div class="progress-bar"><div id="hum-bar" style="width: 0%"></div></div>
+                </div>
+            </section>
+
+            <section class="charts-grid">
+                <div class="card chart-box">
+                    <h3>Distribución de Contaminantes</h3>
+                    <canvas id="radarContaminacion"></canvas>
+                </div>
+                <div class="card chart-box">
+                    <h3>Tendencia de las Últimas Horas</h3>
+                    <canvas id="lineaTiempo"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
